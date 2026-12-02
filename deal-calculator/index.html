@@ -19,6 +19,8 @@
   <meta name="twitter:title" content="Cairn Deal Calculator" />
   <meta name="twitter:description" content="A lightweight enterprise sales deal evaluation tool." />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/deal-calculator/showcase.css" />
+  <script src="/deal-calculator/demo.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,29 +55,90 @@
   }
   </script>
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Patrick Arvia home">Patrick Arvia</a>
-    <nav aria-label="Primary navigation">
-      <a href="/#work">Work</a>
-      <a href="/#writing">Writing</a>
-      <a href="/#about">About</a>
-      <a href="/#elsewhere">Elsewhere</a>
-    </nav>
+<body class="deal-showcase">
+  <header class="deal-masthead shell">
+    <a class="deal-brand" href="/" aria-label="Patrick Arvia home">Cairn</a>
+    <a href="/#work">← Selected work</a>
   </header>
 
   <main>
-    <section class="product-hero shell">
-      <a class="breadcrumb" href="/#work">← Selected work</a>
-      <div class="eyebrow">Deal execution · Enterprise sales</div>
-      <h1>Cairn Deal Calculator</h1>
-      <p class="product-lede">A lightweight way to evaluate an enterprise opportunity using actual deal evidence rather than CRM stage or intuition alone.</p>
-      <div class="hero-links">
-        <a class="button primary" href="https://patrickarvia.github.io/cairn-pipeline-calculator/" target="_blank" rel="noreferrer">Open calculator ↗</a>
-        <a class="button secondary" href="https://github.com/patrickarvia/cairn-pipeline-calculator" target="_blank" rel="noreferrer">View GitHub ↗</a>
+    <section class="deal-hero shell">
+      <p class="deal-kicker"><mark>Cairn Deal Calculator</mark></p>
+      <h1>What do you actually know about this deal?</h1>
+      <p>Read the call notes, score the buyer evidence, and see what to verify next.</p>
+      <div class="deal-links">
+        <a class="deal-launch" href="https://patrickarvia.github.io/cairn-pipeline-calculator/" target="_blank" rel="noreferrer">Try the Deal Calculator ↗</a>
+        <a href="#product-details">Product details ↓</a>
       </div>
     </section>
 
+    <section class="deal-desk" aria-label="Interactive sample deal">
+      <div class="deal-monitors shell">
+        <section class="deal-monitor deal-notes" aria-labelledby="sample-notes">
+          <p class="deal-screen-label">Sample opportunity</p>
+          <h2 id="sample-notes">Platform expansion</h2>
+          <dl class="deal-sheet">
+            <div><dt>CRM stage</dt><dd>Commit</dd></div>
+            <div><dt>Deal value</dt><dd>$375,000</dd></div>
+          </dl>
+          <div class="deal-note">
+            <h3>Call notes</h3>
+            <ul>
+              <li>VP of Ops sponsors the rollout.</li>
+              <li>Ops and IT joined discovery.</li>
+              <li><mark>Budget owner still unknown.</mark></li>
+              <li>Procurement steps are outlined. Security review is scoped.</li>
+              <li>The buyer agreed to a dated follow-up.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="deal-monitor deal-demo" aria-labelledby="demo-title">
+          <header class="deal-demo-header">
+            <h2 id="demo-title">Deal Calculator</h2>
+            <button id="reset" type="button">Reset sample</button>
+          </header>
+          <p class="deal-demo-prompt">Try changing <strong>Budget ownership</strong> to see how the assessment responds.</p>
+          <noscript><p>Enable JavaScript to score the sample deal or open the full Calculator above.</p></noscript>
+          <div class="deal-demo-content">
+            <div id="groups"></div>
+            <section class="scorecard" aria-label="Deal Quality">
+              <h3>Deal Quality</h3>
+              <div role="status" aria-atomic="true">
+                <p class="deal-score"><span id="score"></span><span class="deal-score-max"> / 100</span></p>
+                <p id="status"></p>
+                <div class="deal-track" aria-hidden="true"><div id="bar"></div></div>
+                <h4>Readout</h4>
+                <p id="diagnosis"></p>
+                <h4>Next Focus</h4>
+                <p id="focus"></p>
+              </div>
+              <h4>Strongest signals</h4>
+              <ul id="strengths"></ul>
+              <h4>Biggest gaps</h4>
+              <ul id="gaps"></ul>
+            </section>
+          </div>
+        </section>
+      </div>
+      <div class="deal-desk-art" aria-hidden="true"></div>
+    </section>
+
+    <section class="deal-summary shell" id="product-details" aria-label="Product details">
+      <div>
+        <h2>How it works</h2>
+        <ol>
+          <li>Rate each signal from None to Verified.</li>
+          <li>See the Deal Quality score update.</li>
+          <li>Use Next Focus to decide what to verify.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>Product details</h2>
+        <p>The Calculator evaluates one enterprise opportunity across six evidence signals. The full tool is free to use.</p>
+        <a href="https://github.com/patrickarvia/cairn-pipeline-calculator" target="_blank" rel="noreferrer">View GitHub ↗</a>
+      </div>
+    </section>
 
     <section class="product-video-section shell" aria-labelledby="deal-walkthrough-title">
       <div class="product-video-heading">

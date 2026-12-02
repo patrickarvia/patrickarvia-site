@@ -1,0 +1,184 @@
+.deal-showcase {
+  --paper: #f4f1e9;
+  --ink: #171713;
+  --highlight: #deff18;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.deal-masthead {
+  min-height: 66px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid;
+  font-size: .9rem;
+}
+
+.deal-brand {
+  font: 700 2.1rem/.95 Georgia, serif;
+  letter-spacing: -.07em;
+  text-decoration: none;
+}
+
+.deal-hero {
+  padding-block: clamp(32px, 5vw, 70px) clamp(32px, 4vw, 56px);
+}
+
+.deal-kicker, .deal-screen-label {
+  font: 700 .85rem/1.3 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+
+.deal-showcase mark {
+  background: linear-gradient(transparent 13%, var(--highlight) 13% 94%, transparent 94%);
+  color: var(--ink);
+  padding-inline: .25em;
+  box-decoration-break: clone;
+}
+
+.deal-hero h1 {
+  font: 700 clamp(2.8rem, 8vw, 8rem)/.93 Georgia, serif;
+  letter-spacing: -.075em;
+  max-width: 1050px;
+  margin: .16em 0 .23em;
+}
+
+.deal-hero > p:not(.deal-kicker) {
+  margin: 0 0 22px;
+}
+
+.deal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.deal-launch {
+  background: var(--ink);
+  color: white;
+  font-family: ui-monospace, monospace;
+  padding: .55em .85em;
+  box-shadow: 4px 5px var(--highlight);
+  text-decoration: none;
+}
+
+.deal-launch:hover { text-decoration: underline; }
+
+.deal-desk {
+  background: repeating-linear-gradient(125deg, #242422 0 2px, #282825 2px 4px);
+  padding-top: clamp(22px, 4vw, 56px);
+}
+
+.deal-monitors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr);
+  align-items: start;
+  gap: clamp(14px, 2.4vw, 35px);
+}
+
+.deal-monitor {
+  border: 8px solid #111;
+  outline: 1px solid #696963;
+  min-width: 0;
+  box-shadow: 5px 7px 0 #080808;
+}
+
+.deal-notes {
+  margin-top: clamp(12px, 6vw, 92px);
+  padding: clamp(14px, 2.2vw, 30px);
+  background: repeating-linear-gradient(#efede6 0 23px, #dedbd2 23px 24px);
+}
+
+.deal-notes h2, .deal-demo h2, .deal-summary h2 {
+  font-family: Georgia, serif;
+  line-height: 1.03;
+  letter-spacing: -.045em;
+}
+
+.deal-notes h2 { margin: 5px 0 18px; font-size: clamp(1.5rem, 3vw, 2.7rem); }
+.deal-sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border: 1px solid; font: .85rem/1.4 ui-monospace, monospace; }
+.deal-sheet div { padding: 8px; }
+.deal-sheet div + div { border-left: 1px solid; }
+.deal-sheet dd { margin: 0; font-weight: 700; }
+
+.deal-note {
+  background: #faf8ed;
+  padding: 10px 14px 12px;
+  margin-top: 20px;
+  transform: rotate(-1deg);
+  box-shadow: 2px 3px #17171330;
+  font: .88rem/1.5 ui-monospace, monospace;
+}
+
+.deal-note h3 { margin: 0 0 6px; }
+.deal-note ul { margin: 0; padding-left: 1.15em; }
+.deal-note li + li { margin-top: .45em; }
+
+.deal-demo {
+  background: #fffdf5;
+  padding: clamp(13px, 2vw, 24px);
+  font-size: .85rem;
+  line-height: 1.4;
+}
+
+.deal-demo-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.deal-demo-header h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.65rem); }
+.deal-demo-prompt { margin: 12px 0 16px; }
+.deal-demo-content { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.deal-demo .group-title { border-bottom: 1px solid; font: 700 .68rem/1.4 ui-monospace, monospace; margin-block: 10px 5px; }
+.deal-demo .group:first-child .group-title { margin-top: 0; }
+.deal-demo .signal { padding: 5px 0; }
+.deal-demo .signal-name { font-weight: 750; }
+.deal-demo .signal-desc { display: none; }
+.deal-demo .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; margin-top: 4px; }
+.deal-demo button { background: #f5f2ea; border: 1px solid #77776b; color: inherit; border-radius: 2px; cursor: pointer; min-height: 36px; font: inherit; }
+.deal-demo #reset { padding: 3px 9px; }
+.deal-demo .choice { font-size: .71rem; padding-inline: 2px; }
+.deal-demo button[aria-pressed="true"] { background: var(--highlight); border-color: var(--ink); font-weight: 750; }
+.deal-showcase :focus-visible { outline: 3px solid #3f64bb; outline-offset: 3px; }
+
+.deal-demo .scorecard { background: #0d2824; color: #fffdf5; padding: 13px; }
+.deal-demo .scorecard h3 { margin: 0; font: 700 1.25rem/1.1 Georgia, serif; }
+.deal-score { font: 700 clamp(2.2rem, 4vw, 4rem)/1 Georgia, serif; margin: 6px 0; }
+.deal-score-max { font: .75rem ui-monospace, monospace; }
+.deal-demo #status { font: 700 .7rem/1.4 ui-monospace, monospace; color: var(--highlight); margin: 7px 0; }
+.deal-track { height: 5px; background: #4a5d51; }
+.deal-track > div { background: var(--highlight); height: 100%; }
+.deal-demo .scorecard h4 { margin: 12px 0 4px; font-size: .82rem; }
+.deal-demo .scorecard p:not(.deal-score) { margin-block: 4px; }
+.deal-demo .scorecard ul { margin: 0; padding-left: 1rem; }
+.deal-demo #focus { background: var(--highlight); color: var(--ink); padding: 7px; }
+
+.deal-desk-art {
+  height: clamp(72px, 15vw, 190px);
+  margin-top: 18px;
+  background: url("/deal-calculator/desk.webp") center 76% / cover;
+}
+
+.deal-summary {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(20px, 4vw, 54px);
+  padding-block: clamp(30px, 5vw, 66px);
+  border-bottom: 2px solid;
+}
+
+.deal-summary h2 { margin: 0 0 .32em; font-size: clamp(2rem, 4.5vw, 4.1rem); }
+.deal-summary > div + div { border-left: 1px solid; padding-left: clamp(20px, 4vw, 54px); }
+.deal-summary ol { margin-block: 0; padding-inline-start: 1.5em; }
+.deal-summary li::marker { font-family: ui-monospace, monospace; font-weight: 700; }
+
+@media (max-width: 800px) {
+  .deal-monitors { grid-template-columns: minmax(0, 1fr); }
+  .deal-notes { margin-top: 0; }
+}
+
+@media (max-width: 520px) {
+  .deal-showcase .shell { width: calc(100% - 30px); }
+  .deal-demo-content, .deal-summary { grid-template-columns: minmax(0, 1fr); }
+  .deal-summary > div + div { padding: 16px 0 0; border-left: 0; border-top: 1px solid; }
+  .deal-demo button { min-height: 44px; }
+}
