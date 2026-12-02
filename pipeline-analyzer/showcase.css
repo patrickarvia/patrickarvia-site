@@ -1,0 +1,250 @@
+.analyzer-showcase {
+  --paper: #f8f7f4;
+  --ink: #161413;
+  --press-red: #ca0000;
+  --analyzer-rule: #9a9690;
+  --max: 1180px;
+  background: var(--paper);
+}
+
+.analyzer-masthead,
+.analyzer-toolbar,
+.analyzer-review-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.analyzer-masthead {
+  min-height: 46px;
+  border-bottom: 2px solid;
+  font-size: .9rem;
+}
+
+.analyzer-home {
+  font: bold 1.6rem Georgia, serif;
+  letter-spacing: -.06em;
+  text-decoration: none;
+}
+
+.analyzer-hero { padding-block: clamp(12px, 2vw, 24px) 16px; }
+
+.analyzer-kicker {
+  width: fit-content;
+  margin: 0 0 .5rem;
+  border-bottom: 4px solid var(--press-red);
+  font-size: .8rem;
+  font-weight: 850;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.analyzer-headline {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.analyzer-headline h1,
+.analyzer-summary h2,
+.analyzer-steps h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  letter-spacing: -.055em;
+}
+
+.analyzer-headline h1 {
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 6vw, 5.4rem);
+  line-height: .94;
+}
+
+.analyzer-launch {
+  display: inline-block;
+  padding: .56em .92em;
+  background: var(--press-red);
+  color: white;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.analyzer-launch:hover { text-decoration: underline; }
+
+.analyzer-studio {
+  max-width: 1080px;
+}
+
+.analyzer-workstation {
+  position: relative;
+  isolation: isolate;
+  background: #d90000;
+}
+
+.analyzer-art { display: block; width: 100%; height: auto; }
+
+.analyzer-screen {
+  position: absolute;
+  inset: 11.7% 8.3% 35.2% 24.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: clamp(10px, 1.35vw, 17px);
+  background: radial-gradient(ellipse at top right, #fffefb, #f3f1ed);
+  box-shadow: inset 0 0 18px #1111;
+  font: 500 .875rem/1.3 system-ui, sans-serif;
+}
+
+.analyzer-toolbar {
+  border-bottom: 1px solid var(--analyzer-rule);
+  padding-bottom: 7px;
+}
+
+.analyzer-toolbar h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: clamp(1rem, 1.55vw, 1.26rem);
+  line-height: 1.1;
+}
+
+.analyzer-toolbar h2::before {
+  content: "";
+  display: block;
+  flex: none;
+  width: .77em;
+  aspect-ratio: 1;
+  background: var(--press-red);
+}
+
+.analyzer-screen button {
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: #fffdf9;
+  color: var(--ink);
+  padding: 5px 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.analyzer-screen button:hover { background: #fae7e3; }
+.analyzer-screen button[aria-disabled="true"] { cursor: wait; }
+.analyzer-showcase :focus-visible { outline: 2px solid #a70000; outline-offset: 3px; }
+
+.analyzer-status {
+  min-height: 1.3em;
+  margin: 7px 0;
+  color: #48433f;
+  font-size: .8rem;
+}
+
+.analyzer-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 4px 0 clamp(12px, 2vw, 24px);
+}
+
+.analyzer-metrics > div { display: flex; flex-direction: column-reverse; padding: 0 8%; }
+.analyzer-metrics > div:first-child { padding-left: 0; }
+.analyzer-metrics > div + div { border-left: 1px solid var(--analyzer-rule); }
+.analyzer-metrics dt { font-size: .74rem; font-weight: 800; letter-spacing: .045em; text-transform: uppercase; }
+.analyzer-metrics dd { margin: 0; font: bold clamp(1.5rem, 3.37vw, 3.3rem)/1.05 Georgia, serif; letter-spacing: -.065em; font-variant-numeric: lining-nums tabular-nums; }
+.analyzer-metrics > div:last-child dd { color: #a90000; }
+
+.analyzer-review-heading {
+  min-height: 30px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--analyzer-rule);
+}
+
+.analyzer-review h3 { margin: 0; font-size: .86rem; }
+.analyzer-review-nav:not([hidden]) { display: flex; align-items: center; gap: 6px; }
+.analyzer-review-nav button { min-width: 28px; min-height: 28px; padding: 0 5px; font-size: 1rem; }
+.analyzer-review-nav span { font-size: .76rem; font-variant-numeric: tabular-nums; }
+
+.analyzer-deal {
+  display: grid;
+  grid-template-columns: 1.15fr .4fr 1fr;
+  align-items: start;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.analyzer-deal p { margin: 0; }
+.analyzer-deal p:first-child span { display: block; color: #48433f; font-size: .78rem; }
+.analyzer-amount { font-weight: 750; }
+.analyzer-evidence { padding: 4px 7px; background: #f3dad6; color: #851b14; font-size: .8rem; }
+.analyzer-evidence[data-supported="true"] { background: #e1e9df; color: #264635; }
+.analyzer-ready { margin: 0; padding-top: 10px; border-top: 1px solid var(--analyzer-rule); max-width: 48ch; }
+
+.analyzer-keypress {
+  position: absolute;
+  z-index: 1;
+  left: 29.5%;
+  top: 77%;
+  width: 16.5%;
+  height: 17%;
+  pointer-events: none;
+  background-image: url("/pipeline-analyzer/workstation.webp");
+  background-size: 606.06% 588.24%;
+  background-position: 35.33% 92.77%;
+  clip-path: polygon(2% 85%, 8% 52%, 19% 36%, 46% 15%, 64% 17%, 71% 3%, 89% 12%, 100% 49%, 93% 76%, 70% 77%, 60% 95%, 24% 100%);
+}
+
+.analyzer-workstation.is-running .analyzer-keypress { animation: analyzer-keypress 480ms ease-in-out; }
+.analyzer-workstation.is-complete .analyzer-result { animation: analyzer-reveal 300ms ease-out; }
+@keyframes analyzer-keypress { 50% { transform: translate(2px, 4px) rotate(1deg); } }
+@keyframes analyzer-reveal { from { opacity: .35; } to { opacity: 1; } }
+
+.analyzer-summary {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: clamp(20px, 4vw, 50px);
+  padding-block: clamp(24px, 3vw, 40px);
+  border-bottom: 2px solid;
+}
+
+.analyzer-summary > div + div { border-left: 1px solid var(--analyzer-rule); padding-left: clamp(20px, 4vw, 50px); }
+.analyzer-summary h2 { font-size: clamp(2.15rem, 4.5vw, 3.65rem); line-height: 1; }
+.analyzer-steps { list-style: none; padding: 0; margin: 14px 0 0; counter-reset: workflow; }
+.analyzer-steps > li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 10px; counter-increment: workflow; }
+.analyzer-steps > li::before { grid-row: span 3; content: "0" counter(workflow); font: bold 2rem/1 Georgia, serif; color: #a90000; }
+.analyzer-steps > li + li, .analyzer-details > div + div { border-top: 1px solid var(--analyzer-rule); margin-top: 8px; padding-top: 8px; }
+.analyzer-steps h3 { font-size: 1.22rem; line-height: 1.2; }
+.analyzer-steps p, .analyzer-details dd { margin: 0; font-size: .9rem; line-height: 1.45; }
+.analyzer-imports { display: flex; flex-wrap: wrap; gap: 4px 13px; grid-column: 2; list-style: none; padding: 0; margin: 5px 0 0; font-size: .78rem; font-weight: 700; }
+.analyzer-imports li { display: inline-flex; align-items: center; gap: 4px; }
+.analyzer-imports svg { width: 16px; height: 16px; }
+.analyzer-imports span { font-size: .75rem; font-weight: 500; color: #48433f; }
+.analyzer-details { margin-block: 14px 10px; }
+.analyzer-details dt { font-weight: 800; }
+.analyzer-summary a { font-size: .9rem; }
+
+@media (max-width: 1000px) {
+  .analyzer-workstation { display: flex; flex-direction: column-reverse; padding: 12px 12px 0; }
+  .analyzer-screen { position: static; min-height: 260px; padding: 14px; border: 7px solid #1c1b1a; }
+  .analyzer-art { height: clamp(72px, 15vw, 125px); object-fit: cover; object-position: center bottom; }
+  .analyzer-keypress { display: none; }
+}
+
+@media (max-width: 620px) {
+  .analyzer-headline h1 { font-size: clamp(2.25rem, 9vw, 3.5rem); }
+  .analyzer-toolbar { align-items: start; flex-direction: column; }
+  .analyzer-screen button { min-height: 32px; }
+  .analyzer-screen { padding: 10px; }
+  .analyzer-deal { grid-template-columns: 1fr auto; }
+  .analyzer-evidence { grid-column: 1 / -1; }
+  .analyzer-metrics dt { font-size: .66rem; overflow-wrap: anywhere; }
+  .analyzer-metrics dd { font-size: clamp(1.1rem, 5.3vw, 1.65rem); }
+  .analyzer-summary { grid-template-columns: 1fr; }
+  .analyzer-summary > div + div { border-left: 0; border-top: 1px solid var(--analyzer-rule); padding: 20px 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .analyzer-workstation.is-running .analyzer-keypress,
+  .analyzer-workstation.is-complete .analyzer-result { animation: none; }
+}

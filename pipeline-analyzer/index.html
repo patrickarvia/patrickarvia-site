@@ -19,6 +19,8 @@
   <meta name="twitter:title" content="Cairn Pipeline Analyzer" />
   <meta name="twitter:description" content="Evidence-based pipeline analysis for enterprise sales teams." />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/pipeline-analyzer/showcase.css" />
+  <script src="/pipeline-analyzer/showcase.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,29 +55,83 @@
   }
   </script>
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Patrick Arvia home">Patrick Arvia</a>
-    <nav aria-label="Primary navigation">
-      <a href="/#work">Work</a>
-      <a href="/#writing">Writing</a>
-      <a href="/#about">About</a>
-      <a href="/#elsewhere">Elsewhere</a>
-    </nav>
+<body class="analyzer-showcase">
+  <header class="analyzer-masthead shell">
+    <a href="/#work">← Selected work</a>
+    <a class="analyzer-home" href="/">Cairn</a>
   </header>
 
   <main>
-    <section class="product-hero shell">
-      <a class="breadcrumb" href="/#work">← Selected work</a>
-      <div class="eyebrow">Pipeline intelligence · Enterprise sales</div>
-      <h1>Cairn Pipeline Analyzer</h1>
-      <p class="product-lede">Evidence-based pipeline analysis for testing whether CRM confidence is supported by what the buyer has actually done.</p>
-      <div class="hero-links">
-        <a class="button primary" href="https://cairn-pipeline-analyzer.vercel.app/" target="_blank" rel="noreferrer">Analyze a pipeline ↗</a>
-        <a class="button secondary" href="https://github.com/patrickarvia/cairn-pipeline-analyzer" target="_blank" rel="noreferrer">View GitHub ↗</a>
+    <section class="analyzer-hero shell" aria-labelledby="analyzer-title">
+      <p class="analyzer-kicker">Cairn Pipeline Analyzer</p>
+      <div class="analyzer-headline">
+        <h1 id="analyzer-title">How much of your pipeline is backed by evidence?</h1>
+        <a class="analyzer-launch" href="https://cairn-pipeline-analyzer.vercel.app/">Try the Analyzer ↗</a>
       </div>
     </section>
 
+    <section class="analyzer-studio shell" aria-label="Pipeline Analyzer sample demo">
+      <div class="analyzer-workstation" id="analyzer-workstation">
+        <img class="analyzer-art" src="/pipeline-analyzer/workstation.webp" width="1011" height="665" alt="" fetchpriority="high" />
+        <div class="analyzer-keypress" aria-hidden="true"></div>
+        <div class="analyzer-screen">
+          <div class="analyzer-toolbar">
+            <h2>Review pipeline</h2>
+            <button type="button" id="analyzer-run" hidden>Analyze sample pipeline</button>
+          </div>
+          <p class="analyzer-status" id="analyzer-status" role="status">Sample pipeline · 12 fictional deals</p>
+          <dl class="analyzer-metrics">
+            <div><dt>Headline pipeline</dt><dd>$2.22M</dd></div>
+            <div><dt>Evidence-supported</dt><dd><span class="analyzer-result" data-value="$715K">$715K</span></dd></div>
+            <div><dt>Assumption gap</dt><dd><span class="analyzer-result" data-value="$1.505M">$1.505M</span></dd></div>
+          </dl>
+          <div class="analyzer-review" id="analyzer-review">
+            <div class="analyzer-review-heading">
+              <h3>Deal review</h3>
+              <div class="analyzer-review-nav" id="analyzer-review-nav" hidden>
+                <button type="button" id="analyzer-prev" aria-label="Previous sample deal">‹</button>
+                <span id="analyzer-review-count" aria-hidden="true">1 / 2</span>
+                <button type="button" id="analyzer-next" aria-label="Next sample deal">›</button>
+              </div>
+            </div>
+            <div class="analyzer-deal" aria-live="polite" aria-atomic="true">
+              <p><strong id="analyzer-deal-name">Acme Global Expansion</strong><span id="analyzer-deal-stage">Negotiation · Commit</span></p>
+              <p class="analyzer-amount" id="analyzer-deal-amount">$240K</p>
+              <p class="analyzer-evidence" id="analyzer-deal-evidence">Buyer activity is stale. The economic buyer is unconfirmed.</p>
+            </div>
+          </div>
+          <p class="analyzer-ready" id="analyzer-ready" hidden>Run the sample to see how much pipeline is backed by evidence and which deals need a closer look.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="analyzer-summary shell" id="product-details" aria-label="How it works and product details">
+      <div>
+        <h2>How it works</h2>
+        <ol class="analyzer-steps">
+          <li>
+            <h3>Bring your pipeline</h3>
+            <p>Upload a CSV or Excel file, or connect your CRM.</p>
+            <ul class="analyzer-imports" aria-label="Import options">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M12 9v11"/></svg>Excel</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 19a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11-2 5.5 5.5 0 0 1 1.5 11z"/></svg>Salesforce <span>Preview</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 8v5m-2 2-4 3m8-3 4 3"/><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg>HubSpot</li>
+            </ul>
+          </li>
+          <li><h3>Check the evidence</h3><p>Review each deal’s buyer activity, stakeholders, buying process, and next steps.</p></li>
+          <li><h3>See the gap</h3><p>Compare evidence-supported pipeline with the amount still dependent on assumptions.</p></li>
+        </ol>
+      </div>
+      <div>
+        <h2>Product details</h2>
+        <dl class="analyzer-details">
+          <div><dt>Evidence waterfall</dt><dd>See which gaps account for the most pipeline value.</dd></div>
+          <div><dt>Contradiction ledger</dt><dd>Spot where the CRM stage, forecast, or close date conflicts with buyer evidence.</dd></div>
+          <div><dt>Next proof required</dt><dd>Find the first gap to verify on each assumption-dependent deal.</dd></div>
+        </dl>
+        <a href="https://github.com/patrickarvia/cairn-pipeline-analyzer">View GitHub ↗</a>
+      </div>
+    </section>
 
     <section class="product-integrations shell" aria-labelledby="pipeline-integrations-title">
       <div class="integration-intro">
@@ -86,7 +142,7 @@
       <div class="integration-grid">
         <article class="integration-card">
           <div class="integration-card-top">
-            <div class="integration-brand"><img src="/assets/hubspot-mark.svg" alt="" width="32" height="32" loading="lazy" /><h3>HubSpot</h3></div>
+            <div class="integration-brand"><h3>HubSpot</h3></div>
             <span class="integration-state">Live</span>
           </div>
           <p>Read-only import of open HubSpot deals, followed by field mapping and the standard Pipeline Analyzer audit.</p>
@@ -94,7 +150,7 @@
         </article>
         <article class="integration-card">
           <div class="integration-card-top">
-            <div class="integration-brand"><img src="/assets/salesforce-mark.svg" alt="" width="32" height="32" loading="lazy" /><h3>Salesforce</h3></div>
+            <div class="integration-brand"><h3>Salesforce</h3></div>
             <span class="integration-state preview">Preview</span>
           </div>
           <p>Read-only Salesforce Opportunity import has been connected and tested with a Developer Edition org.</p>
@@ -134,16 +190,6 @@
           <h2>A CRM stage does not tell you whether a deal is real.</h2>
           <p>Enterprise opportunities often look healthy because the stage, close date, or seller narrative says they are. The analyzer looks for contradictions between that headline confidence and the underlying evidence.</p>
           <p>That can include missing stakeholders, weak executive sponsorship, unclear next steps, stale activity, procurement uncertainty, or other gaps that make the forecast less reliable.</p>
-        </div>
-
-        <div class="product-section">
-          <p class="section-kicker">How it works</p>
-          <div class="product-grid">
-            <div><span>01</span><h3>Review the pipeline</h3><p>Start with the opportunities and the evidence currently attached to them.</p></div>
-            <div><span>02</span><h3>Find contradictions</h3><p>Identify where CRM confidence is not matched by buyer behavior or deal evidence.</p></div>
-            <div><span>03</span><h3>Expose assumption gaps</h3><p>Separate what is known from what the team is still assuming.</p></div>
-            <div><span>04</span><h3>Prioritize proof</h3><p>Surface the next evidence that would most improve confidence in the opportunity.</p></div>
-          </div>
         </div>
 
         <div class="product-section">
