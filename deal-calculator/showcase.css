@@ -207,15 +207,11 @@
 .deal-track > div { background: var(--highlight); height: 100%; }
 .deal-demo .scorecard h4 { margin: 8px 0 3px; font-size: .82rem; }
 .deal-demo .scorecard #status { margin: 4px 0 6px; }
-.deal-demo .scorecard ul { margin: 0; padding-left: 1rem; }
 /* Invisible alternatives participate in layout but stay out of announcements. */
 .deal-copy { display: grid; font-size: .82rem; line-height: 1.4; }
 .deal-copy > p { grid-area: 1 / 1; margin: 0; }
 .deal-copy-placeholder { visibility: hidden; pointer-events: none; }
 .deal-focus { background: var(--highlight); color: #171713; padding: 5px 7px; }
-.deal-signal-details { border-top: 1px solid #4a5d51; margin-top: 9px; padding-top: 6px; }
-.deal-signal-details summary { cursor: pointer; font-size: .8rem; font-weight: 700; }
-.deal-signal-details ul { min-block-size: 5.6em; }
 
 @media (min-width: 1080px) {
   .deal-demo .signal {

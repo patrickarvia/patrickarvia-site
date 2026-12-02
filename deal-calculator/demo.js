@@ -45,8 +45,6 @@
   const statusEl = document.getElementById("status");
   const barEl = document.getElementById("bar");
   const diagnosisEl = document.getElementById("diagnosis");
-  const strengthsEl = document.getElementById("strengths");
-  const gapsEl = document.getElementById("gaps");
   const focusEl = document.getElementById("focus");
 
   // Size each grid cell for every possible message at the current width.
@@ -106,16 +104,6 @@
     });
   }
 
-  function list(el, items, emptyText) {
-    el.innerHTML = "";
-    const values = items.length ? items : [emptyText];
-    values.forEach(value => {
-      const li = document.createElement("li");
-      li.textContent = value;
-      el.appendChild(li);
-    });
-  }
-
   function render() {
     const total = Object.values(state).reduce((sum, value) => sum + value, 0);
     const quality = Math.round((total / 18) * 100);
@@ -130,21 +118,6 @@
       quality >= 23 ? "EARLY" : "UNQUALIFIED";
 
     statusEl.closest(".scorecard").dataset.status = statusEl.textContent;
-
-    const strongest = [...signals]
-      .sort((a,b) => state[b.id] - state[a.id])
-      .filter(s => state[s.id] >= 2)
-      .slice(0,3)
-      .map(s => s.name);
-
-    const gaps = [...signals]
-      .sort((a,b) => state[a.id] - state[b.id])
-      .filter(s => state[s.id] <= 1)
-      .slice(0,3)
-      .map(s => s.name);
-
-    list(strengthsEl, strongest, "None yet");
-    list(gapsEl, gaps, "No major evidence gaps");
 
     const stakeholder = state.exec + state.multi;
     const commercial = state.budget + state.proc;
