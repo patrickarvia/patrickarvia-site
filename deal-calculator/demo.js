@@ -24,6 +24,18 @@
      next:"Create a dated, customer-owned next step before advancing the opportunity."}
   ];
 
+  const readouts = {
+    empty: "There is not enough verified evidence yet to support confidence in this opportunity.",
+    strong: "This opportunity is supported by strong evidence across stakeholders, commercial process, and execution.",
+    stakeholder: "This deal has stakeholder momentum, but commercial validation is lagging.",
+    commercial: "The commercial path is taking shape, but stakeholder coverage is still too thin.",
+    execution: "Core deal evidence is developing, but execution risk could still disrupt timing.",
+    qualified: "The opportunity has meaningful support, with a few evidence gaps still worth resolving.",
+    developing: "There are credible signals here, but the deal is not yet supported consistently enough for high confidence.",
+    early: "Some evidence exists, but the opportunity still relies heavily on assumptions rather than verified buying signals.",
+  };
+  const strongFocus = "Protect the evidence: keep next steps customer-owned and revalidate the buying process as the deal advances.";
+
   const labels = ["None","Weak","Partial","Verified"];
   const sample = { exec: 2, multi: 2, budget: 0, proc: 2, legal: 2, next: 3 };
   const state = { ...sample };
@@ -36,6 +48,17 @@
   const strengthsEl = document.getElementById("strengths");
   const gapsEl = document.getElementById("gaps");
   const focusEl = document.getElementById("focus");
+
+  // Size each grid cell for every possible message at the current width.
+  function reserveCopySpace(output, messages) {
+    messages.forEach(message => {
+      const placeholder = document.createElement("p");
+      placeholder.className = "deal-copy-placeholder";
+      placeholder.setAttribute("aria-hidden", "true");
+      placeholder.textContent = message;
+      output.parentElement.appendChild(placeholder);
+    });
+  }
 
   function buildControls() {
     const groupNames = [...new Set(signals.map(s => s.group))];
@@ -72,7 +95,7 @@
           button.setAttribute("aria-pressed", String(value === state[signal.id]));
           button.dataset.id = signal.id;
           button.dataset.value = String(value);
-          button.textContent = `${value} · ${label}`;
+          button.textContent = label;
           seg.appendChild(button);
         });
 
@@ -128,21 +151,21 @@
     const execution = state.legal + state.next;
 
     if (quality === 0) {
-      diagnosisEl.textContent = "There is not enough verified evidence yet to support confidence in this opportunity.";
+      diagnosisEl.textContent = readouts.empty;
     } else if (quality >= 84) {
-      diagnosisEl.textContent = "This opportunity is supported by strong evidence across stakeholders, commercial process, and execution.";
+      diagnosisEl.textContent = readouts.strong;
     } else if (stakeholder >= 4 && commercial <= 2) {
-      diagnosisEl.textContent = "This deal has stakeholder momentum, but commercial validation is lagging.";
+      diagnosisEl.textContent = readouts.stakeholder;
     } else if (commercial >= 4 && stakeholder <= 2) {
-      diagnosisEl.textContent = "The commercial path is taking shape, but stakeholder coverage is still too thin.";
+      diagnosisEl.textContent = readouts.commercial;
     } else if (execution <= 2 && quality >= 45) {
-      diagnosisEl.textContent = "Core deal evidence is developing, but execution risk could still disrupt timing.";
+      diagnosisEl.textContent = readouts.execution;
     } else if (quality >= 67) {
-      diagnosisEl.textContent = "The opportunity has meaningful support, with a few evidence gaps still worth resolving.";
+      diagnosisEl.textContent = readouts.qualified;
     } else if (quality >= 45) {
-      diagnosisEl.textContent = "There are credible signals here, but the deal is not yet supported consistently enough for high confidence.";
+      diagnosisEl.textContent = readouts.developing;
     } else {
-      diagnosisEl.textContent = "Some evidence exists, but the opportunity still relies heavily on assumptions rather than verified buying signals.";
+      diagnosisEl.textContent = readouts.early;
     }
 
     const priorityOrder = ["exec","next","budget","proc","legal","multi"];
@@ -151,7 +174,7 @@
       .sort((a,b) => state[a.id] - state[b.id])[0];
 
     focusEl.textContent = quality >= 84
-      ? "Protect the evidence: keep next steps customer-owned and revalidate the buying process as the deal advances."
+      ? strongFocus
       : priority.next;
   }
 
@@ -176,6 +199,8 @@
     render();
   });
 
+  reserveCopySpace(diagnosisEl, Object.values(readouts));
+  reserveCopySpace(focusEl, [...signals.map(signal => signal.next), strongFocus]);
   buildControls();
   render();
 })();

@@ -109,14 +109,17 @@
                 <p id="status"></p>
                 <div class="deal-track" aria-hidden="true"><div id="bar"></div></div>
                 <h4>Readout</h4>
-                <p id="diagnosis"></p>
+                <div class="deal-copy"><p id="diagnosis"></p></div>
                 <h4>Next Focus</h4>
-                <p id="focus"></p>
+                <div class="deal-copy deal-focus"><p id="focus"></p></div>
               </div>
-              <h4>Strongest signals</h4>
-              <ul id="strengths"></ul>
-              <h4>Biggest gaps</h4>
-              <ul id="gaps"></ul>
+              <details class="deal-signal-details">
+                <summary>Strengths &amp; gaps</summary>
+                <h4>Strongest signals</h4>
+                <ul id="strengths"></ul>
+                <h4>Biggest gaps</h4>
+                <ul id="gaps"></ul>
+              </details>
             </section>
           </div>
         </section>
