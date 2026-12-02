@@ -19,6 +19,7 @@
   <meta name="twitter:title" content="Cairn GTM | Enterprise Sales & GTM Consulting" />
   <meta name="twitter:description" content="Independent enterprise sales and GTM advisory for early-stage technology companies." />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/consulting/hero.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -37,33 +38,58 @@
   }
   </script>
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Patrick Arvia home">Patrick Arvia</a>
-    <nav aria-label="Primary navigation">
-      <a href="/#work">Work</a>
-      <a href="/#writing">Writing</a>
-      <a href="/#about">About</a>
-      <a href="/#elsewhere">Elsewhere</a>
-    </nav>
-  </header>
-
+<body class="consulting-page">
   <main>
-    <section class="product-hero shell">
-      <a class="breadcrumb" href="/#work">← Selected work</a>
-      <div class="eyebrow">Advisory practice · Enterprise GTM</div>
-      <h1>Cairn GTM</h1>
-      <p class="product-lede">Independent enterprise sales and go-to-market advisory for early-stage technology companies.</p>
-      <div class="hero-links">
-        <a class="button primary" href="https://cairngtm.com/" target="_blank" rel="noreferrer">Visit Cairn GTM ↗</a>
-        <a class="button secondary" href="https://www.linkedin.com/in/patrickarvia" target="_blank" rel="noreferrer">Connect with Patrick ↗</a>
+    <section class="consulting-hero" aria-labelledby="consulting-title">
+      <div class="consulting-shell">
+        <header class="consulting-masthead">
+          <a href="/#work">← Selected work</a>
+          <p class="consulting-wordmark">
+            <span class="consulting-icon consulting-icon--cairn" aria-hidden="true"><i></i><i></i><i></i></span>
+            Cairn GTM
+          </p>
+        </header>
+
+        <div class="consulting-hero-grid">
+          <div class="consulting-intro">
+            <h1 id="consulting-title"><span>Build a repeatable</span> <span>enterprise sales</span> <span>motion.</span></h1>
+            <p>Independent enterprise sales and go-to-market advisory for early-stage technology teams.</p>
+            <div class="consulting-actions">
+              <a class="consulting-primary" href="https://www.linkedin.com/in/patrickarvia" target="_blank" rel="noreferrer">Connect with Patrick</a>
+              <a class="consulting-secondary" href="https://cairngtm.com/" target="_blank" rel="noreferrer">Visit Cairn GTM</a>
+            </div>
+          </div>
+
+          <ul class="consulting-cards" aria-label="Advisory focus areas">
+            <li>
+              <a class="consulting-card consulting-card--midnight" href="#enterprise-sales">
+                <span class="consulting-card-title">Complex deals</span>
+                <span class="consulting-icon consulting-icon--cairn" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="consulting-card-copy">Map the buyer and the next commitment</span>
+              </a>
+            </li>
+            <li>
+              <a class="consulting-card consulting-card--turquoise" href="#pipeline-forecasting">
+                <span class="consulting-card-title">Pipeline &amp; forecasting</span>
+                <span class="consulting-icon consulting-icon--globe" aria-hidden="true"><i></i></span>
+                <span class="consulting-card-copy">Review buyer evidence and forecast risk</span>
+              </a>
+            </li>
+            <li>
+              <a class="consulting-card consulting-card--apricot" href="#outbound-messaging">
+                <span class="consulting-card-title">Repeatable outbound</span>
+                <span class="consulting-icon consulting-icon--compass" aria-hidden="true"></span>
+                <span class="consulting-card-copy">Sharpen targeting and messaging</span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="section shell product-layout">
+    <section class="section shell product-layout consulting-details">
       <div class="product-main">
         <div class="product-section">
-          <p class="section-kicker">What it is</p>
           <h2>Practical GTM help for companies selling into complex organizations.</h2>
           <p>Cairn GTM is my independent sales and go-to-market advisory practice. It is designed for early-stage technology companies that need experienced help turning a promising product into a more repeatable enterprise revenue motion.</p>
         </div>
@@ -71,9 +97,9 @@
         <div class="product-section">
           <p class="section-kicker">Areas of focus</p>
           <div class="product-grid">
-            <div><span>01</span><h3>Enterprise sales strategy</h3><p>Account strategy, complex deal execution, stakeholder mapping, and commercial motion design.</p></div>
-            <div><span>02</span><h3>Pipeline & forecasting</h3><p>Evidence-based pipeline review, deal quality, forecast discipline, and operating cadence.</p></div>
-            <div><span>03</span><h3>Outbound & messaging</h3><p>Enterprise prospecting, positioning, playbooks, and repeatable outreach systems.</p></div>
+            <div id="enterprise-sales" tabindex="-1"><span>01</span><h3>Enterprise sales strategy</h3><p>Account strategy, complex deal execution, stakeholder mapping, and commercial motion design.</p></div>
+            <div id="pipeline-forecasting" tabindex="-1"><span>02</span><h3>Pipeline & forecasting</h3><p>Evidence-based pipeline review, deal quality, forecast discipline, and operating cadence.</p></div>
+            <div id="outbound-messaging" tabindex="-1"><span>03</span><h3>Outbound & messaging</h3><p>Enterprise prospecting, positioning, playbooks, and repeatable outreach systems.</p></div>
             <div><span>04</span><h3>Practical AI adoption</h3><p>Using AI and lightweight automation to make GTM work more useful without adding unnecessary complexity.</p></div>
           </div>
         </div>
