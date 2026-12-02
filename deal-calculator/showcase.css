@@ -316,7 +316,25 @@
     box-shadow: 2px 4px 7px #17171380;
   }
 
-  .deal-desk-art { margin-top: -19px; }
+  .deal-desk-art {
+    position: relative;
+    margin-top: 0;
+    padding-top: 10px;
+    height: calc(clamp(68px, 9vw, 110px) + 10px);
+    background-clip: content-box;
+    background-origin: content-box;
+    clip-path: polygon(0 -24px, 100% -24px, 100% 91%, 92% 95%, 85% 91%, 76% 99%, 64% 94%, 53% 100%, 42% 93%, 33% 98%, 21% 92%, 10% 96%, 0 91%);
+  }
+
+  .deal-desk-art::before {
+    content: "";
+    position: absolute;
+    inset: -24px 0 auto;
+    height: 34px;
+    background:
+      radial-gradient(circle at 1px 1px, #2225 0 .5px, transparent .8px) 0 0 / 3px 4px,
+      linear-gradient(#817c72, #514e48);
+  }
 }
 
 @media (max-width: 800px) {
