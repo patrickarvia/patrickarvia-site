@@ -230,7 +230,7 @@
 .deal-desk-art {
   height: clamp(68px, 9vw, 110px);
   margin-top: 8px;
-  background: url("/deal-calculator/desk.webp") center 81% / cover;
+  background: url("/deal-calculator/desk.webp") center bottom / cover no-repeat;
   clip-path: polygon(0 0, 100% 0, 100% 91%, 92% 95%, 85% 91%, 76% 99%, 64% 94%, 53% 100%, 42% 93%, 33% 98%, 21% 92%, 10% 96%, 0 91%);
 }
 
@@ -304,7 +304,7 @@
     bottom: 5px;
     width: 13%;
     height: 26px;
-    background: linear-gradient(90deg, #161615, #4b4943 17%, #262521 48%, #111 93%);
+    background: linear-gradient(90deg, #191919, #454545 17%, #242424 48%, #111 93%);
   }
 
   .deal-workstation::after {
@@ -312,28 +312,15 @@
     width: 37%;
     height: 9px;
     border-radius: 32% 32% 12% 12% / 55% 55% 40% 40%;
-    background: linear-gradient(#514e47, #1d1c1a 55%, #0b0b0a);
-    box-shadow: 2px 4px 7px #17171380;
+    background: linear-gradient(#4a4a4a, #202020 55%, #0b0b0b);
+    box-shadow: 0 2px 2px #080808b3, 2px 5px 8px #1118;
   }
 
   .deal-desk-art {
-    position: relative;
-    margin-top: 0;
-    padding-top: 10px;
-    height: calc(clamp(68px, 9vw, 110px) + 10px);
-    background-clip: content-box;
-    background-origin: content-box;
-    clip-path: polygon(0 -24px, 100% -24px, 100% 91%, 92% 95%, 85% 91%, 76% 99%, 64% 94%, 53% 100%, 42% 93%, 33% 98%, 21% 92%, 10% 96%, 0 91%);
-  }
-
-  .deal-desk-art::before {
-    content: "";
-    position: absolute;
-    inset: -24px 0 auto;
-    height: 34px;
-    background:
-      radial-gradient(circle at 1px 1px, #2225 0 .5px, transparent .8px) 0 0 / 3px 4px,
-      linear-gradient(#817c72, #514e48);
+    /* The stands overlap the clear rear area of the same desk photograph. */
+    height: clamp(110px, 10vw, 166px);
+    margin-top: -26px;
+    background-size: 100% 100%;
   }
 }
 
