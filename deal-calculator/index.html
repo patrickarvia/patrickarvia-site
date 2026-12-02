@@ -62,70 +62,72 @@
   </header>
 
   <main>
-    <section class="deal-hero shell">
-      <p class="deal-kicker"><mark>Cairn Deal Calculator</mark></p>
-      <h1>What do you actually know about this deal?</h1>
-      <p>Read the call notes, score the buyer evidence, and see what to verify next.</p>
-      <div class="deal-links">
-        <a class="deal-launch" href="https://patrickarvia.github.io/cairn-pipeline-calculator/" target="_blank" rel="noreferrer">Try the Deal Calculator ↗</a>
-        <a href="#product-details">Product details ↓</a>
-      </div>
-    </section>
+    <div class="deal-collage">
+      <section class="deal-hero shell">
+        <p class="deal-kicker"><mark>Deal Calculator</mark></p>
+        <h1>What do you actually know about <span>this deal?</span></h1>
 
-    <section class="deal-desk" aria-label="Interactive sample deal">
-      <div class="deal-monitors shell">
-        <section class="deal-monitor deal-notes" aria-labelledby="sample-notes">
-          <p class="deal-screen-label">Sample opportunity</p>
-          <h2 id="sample-notes">Platform expansion</h2>
-          <dl class="deal-sheet">
-            <div><dt>CRM stage</dt><dd>Commit</dd></div>
-            <div><dt>Deal value</dt><dd>$375,000</dd></div>
-          </dl>
-          <div class="deal-note">
-            <h3>Call notes</h3>
-            <ul>
-              <li>VP of Ops sponsors the rollout.</li>
-              <li>Ops and IT joined discovery.</li>
-              <li><mark>Budget owner still unknown.</mark></li>
-              <li>Procurement steps are outlined. Security review is scoped.</li>
-              <li>The buyer agreed to a dated follow-up.</li>
-            </ul>
-          </div>
-        </section>
+        <div class="deal-links">
+          <a class="deal-launch" href="https://patrickarvia.github.io/cairn-pipeline-calculator/" target="_blank" rel="noreferrer">Try the Deal Calculator ↗</a>
+          <a href="#product-details">Product details ↓</a>
+        </div>
+      </section>
 
-        <section class="deal-monitor deal-demo" aria-labelledby="demo-title">
-          <header class="deal-demo-header">
-            <h2 id="demo-title">Deal Calculator</h2>
-            <button id="reset" type="button">Reset sample</button>
-          </header>
-          <p class="deal-demo-prompt">Try changing <strong>Budget ownership</strong> to see how the assessment responds.</p>
-          <noscript><p>Enable JavaScript to score the sample deal or open the full Calculator above.</p></noscript>
-          <div class="deal-demo-content">
-            <div id="groups"></div>
-            <section class="scorecard" aria-label="Deal Quality">
-              <h3>Deal Quality</h3>
-              <div role="status" aria-atomic="true">
-                <p class="deal-score"><span id="score"></span><span class="deal-score-max"> / 100</span></p>
-                <p id="status"></p>
-                <div class="deal-track" aria-hidden="true"><div id="bar"></div></div>
-                <h4>Readout</h4>
-                <div class="deal-copy"><p id="diagnosis"></p></div>
-                <h4>Next Focus</h4>
-                <div class="deal-copy deal-focus"><p id="focus"></p></div>
-              </div>
-              <details class="deal-signal-details">
-                <summary>Strengths &amp; gaps</summary>
-                <h4>Strongest signals</h4>
-                <ul id="strengths"></ul>
-                <h4>Biggest gaps</h4>
-                <ul id="gaps"></ul>
-              </details>
-            </section>
-          </div>
-        </section>
-      </div>
-      <div class="deal-desk-art" aria-hidden="true"></div>
-    </section>
+      <section class="deal-desk" aria-label="Interactive sample deal">
+        <div class="deal-monitors shell">
+          <section class="deal-monitor deal-notes" aria-labelledby="sample-notes">
+            <p class="deal-screen-label">Sample opportunity</p>
+            <h2 id="sample-notes">Platform expansion</h2>
+            <dl class="deal-sheet">
+              <div><dt>CRM stage</dt><dd>Commit</dd></div>
+              <div><dt>Deal value</dt><dd>$375,000</dd></div>
+            </dl>
+            <p class="deal-sticky"><mark>Budget owner still unknown.</mark></p>
+            <div class="deal-note">
+              <h3>Call notes</h3>
+              <ul>
+                <li>VP of Ops sponsors the rollout.</li>
+                <li>Ops and IT joined discovery.</li>
+                <li>Procurement steps are outlined. Security review is scoped.</li>
+                <li>The buyer agreed to a dated follow-up.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="deal-monitor deal-demo" aria-labelledby="demo-title">
+            <header class="deal-demo-header">
+              <h2 id="demo-title">Deal Calculator</h2>
+              <button id="reset" type="button">Reset sample</button>
+            </header>
+            <p class="deal-demo-prompt">Score <strong>Budget ownership</strong> using the call notes.</p>
+            <noscript><p>Enable JavaScript to score the sample deal or open the full Calculator above.</p></noscript>
+            <div class="deal-demo-content">
+              <div id="groups"></div>
+              <section class="scorecard" aria-label="Deal Quality">
+                <h3>Deal Quality</h3>
+                <div role="status" aria-atomic="true">
+                  <p class="deal-score"><span id="score"></span><span class="deal-score-max"> / 100</span></p>
+                  <p id="status"></p>
+                  <div class="deal-track" aria-hidden="true"><div id="bar"></div></div>
+                  <h4>Readout</h4>
+                  <div class="deal-copy"><p id="diagnosis"></p></div>
+                  <h4>Next Focus</h4>
+                  <div class="deal-copy deal-focus"><p id="focus"></p></div>
+                </div>
+                <details class="deal-signal-details">
+                  <summary>Strengths &amp; gaps</summary>
+                  <h4>Strongest signals</h4>
+                  <ul id="strengths"></ul>
+                  <h4>Biggest gaps</h4>
+                  <ul id="gaps"></ul>
+                </details>
+              </section>
+            </div>
+          </section>
+        </div>
+        <div class="deal-desk-art" aria-hidden="true"></div>
+      </section>
+    </div>
 
     <section class="deal-summary shell" id="product-details" aria-label="Product details">
       <div>
@@ -138,7 +140,11 @@
       </div>
       <div>
         <h2>Product details</h2>
-        <p>The Calculator evaluates one enterprise opportunity across six evidence signals. The full tool is free to use.</p>
+        <dl class="deal-specs">
+          <div><dt>Deal Quality</dt><dd>A score from 0 to 100 based on six evidence signals.</dd></div>
+          <div><dt>Evidence</dt><dd>Rate sponsorship, stakeholders, and the buying process.</dd></div>
+          <div><dt>Next Focus</dt><dd>See which gap to address first.</dd></div>
+        </dl>
         <a href="https://github.com/patrickarvia/cairn-pipeline-calculator" target="_blank" rel="noreferrer">View GitHub ↗</a>
       </div>
     </section>
