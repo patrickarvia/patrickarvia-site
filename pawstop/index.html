@@ -19,6 +19,7 @@
   <meta name="twitter:title" content="Pawstop | Dog-Friendly Road Trip Planner" />
   <meta name="twitter:description" content="A route-aware dog-friendly stop planner built around the road trip you’re actually driving." />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/pawstop/showcase.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -27,7 +28,7 @@
     "url": "https://patrickarvia.com/pawstop/",
     "description": "Pawstop is a dog-friendly road trip planner that finds useful stops along the route a traveler is actually driving, using route-aware discovery, detour logic, timing, and place evidence.",
     "applicationCategory": "TravelApplication",
-    "operatingSystem": "Web",
+    "operatingSystem": "Web, iOS",
     "author": {
       "@type": "Person",
       "name": "Patrick Arvia",
@@ -35,33 +36,65 @@
     },
     "sameAs": [
       "https://pawstop-one.vercel.app/",
+      "https://apps.apple.com/app/pawstop/id6838907500",
       "https://github.com/patrickarvia/pawstop"
     ]
   }
   </script>
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Patrick Arvia home">Patrick Arvia</a>
-    <nav aria-label="Primary navigation">
-      <a href="/#work">Work</a>
-      <a href="/#writing">Writing</a>
-      <a href="/#about">About</a>
-      <a href="/#elsewhere">Elsewhere</a>
-    </nav>
-  </header>
-
+<body class="paw-showcase">
   <main>
-    <section class="product-hero shell">
-      <a class="breadcrumb" href="/#work">← Selected work</a>
-      <div class="eyebrow">Product experiment · Travel</div>
-      <h1>Pawstop</h1>
-      <p class="product-lede">A dog-friendly road trip planner built around the route you’re actually driving.</p>
-      <div class="hero-links">
-        <a class="button primary" href="https://pawstop-one.vercel.app/" target="_blank" rel="noreferrer">Try Pawstop ↗</a>
-        <a class="button secondary" href="https://github.com/patrickarvia/pawstop" target="_blank" rel="noreferrer">View GitHub ↗</a>
+    <div class="paw-spread">
+      <header class="paw-billboard">
+        <a class="paw-back" href="/#work">← Selected work</a>
+        <h1 class="paw-visually-hidden">Pawstop. A better place to pull over.</h1>
+        <img src="/pawstop/billboard.webp" alt="" width="1024" height="468" fetchpriority="high" />
+      </header>
+
+      <div class="paw-journey">
+        <div class="paw-map-texture" aria-hidden="true"></div>
+        <svg class="paw-route" viewBox="0 0 1024 790" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M790 -15C806 30 749 34 693 40S563 100 594 188 654 327 604 392 405 404 346 454 332 512 252 543 196 588 282 617 377 575 444 613 558 666 667 653M534 654C530 729 426 769 328 740S210 717 163 797" />
+          <circle cx="322" cy="484" r="10" />
+          <circle cx="534" cy="654" r="15" />
+        </svg>
+
+        <section class="paw-intro" aria-label="Plan a road trip with Pawstop">
+          <img class="paw-roadside" src="/pawstop/roadside.webp" alt="An Australian shepherd beside a parked car on a roadside pullout" width="584" height="409" />
+          <div class="paw-invite">
+            <p>Plan breaks for your dog along the route you’re already driving. Choose when to stop and how far you’ll detour.</p>
+            <div class="paw-actions">
+              <a class="paw-launch" href="https://pawstop-one.vercel.app/">Try Pawstop <span aria-hidden="true">→</span></a>
+              <a class="paw-store" href="https://apps.apple.com/app/pawstop/id6838907500">
+                <img src="/assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store" />
+              </a>
+            </div>
+            <a class="paw-sample-link" href="#sample-stop">See a sample stop ↓</a>
+          </div>
+        </section>
+
+        <section class="paw-map" aria-label="A sample stop along the route">
+          <article class="paw-stop" id="sample-stop" tabindex="-1">
+            <img src="/pawstop/river-bend.webp" alt="An open picnic area beside a river and mountains" width="333" height="139" loading="lazy" />
+            <p class="paw-stop-label">Illustrative stop</p>
+            <h2>River Bend Stop</h2>
+            <p class="paw-detour">Example detour <strong>+4 mi</strong></p>
+            <details>
+              <summary>What to check before stopping</summary>
+              <ul><li>Leash rules</li><li>Water access</li><li>Shade and cover</li></ul>
+            </details>
+          </article>
+        </section>
       </div>
-    </section>
+
+      <section class="paw-story" aria-labelledby="paw-story-title">
+        <div>
+          <h2 id="paw-story-title">The trip that started it.</h2>
+          <p>On a drive from Jersey City to Chicago with Conan, my miniature Australian shepherd, I wanted places where he could stretch without adding a long detour. That trip became the idea for Pawstop.</p>
+        </div>
+        <img src="/pawstop/road-trip.webp" alt="A road winding along the shore of a lake" width="389" height="219" loading="lazy" />
+      </section>
+    </div>
 
     <section class="section shell product-layout">
       <div class="product-main">
@@ -88,20 +121,16 @@
           </div>
         </div>
 
-        <div class="product-section">
-          <p class="section-kicker">Why I built it</p>
-          <h2>A small product built from a real travel problem.</h2>
-          <p>I started Pawstop while thinking about long drives with my dog and how surprisingly difficult it is to find a good place to stop at the right point in a trip. The project became an experiment in routing, ranking, location discovery, evidence, and product design.</p>
-        </div>
       </div>
 
       <aside class="product-facts">
         <p class="section-kicker">At a glance</p>
         <dl>
           <div><dt>Category</dt><dd>Dog-friendly travel</dd></div>
-          <div><dt>Format</dt><dd>Web app</dd></div>
+          <div><dt>Format</dt><dd>Web app and iPhone app</dd></div>
           <div><dt>Focus</dt><dd>Route-aware discovery</dd></div>
           <div><dt>Built by</dt><dd><a href="/">Patrick Arvia</a></dd></div>
+          <div><dt>Source</dt><dd><a href="https://github.com/patrickarvia/pawstop">View GitHub</a></dd></div>
         </dl>
       </aside>
     </section>
