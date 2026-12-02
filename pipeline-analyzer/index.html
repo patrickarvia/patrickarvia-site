@@ -62,48 +62,54 @@
   </header>
 
   <main>
-    <section class="analyzer-hero shell" aria-labelledby="analyzer-title">
-      <p class="analyzer-kicker">Cairn Pipeline Analyzer</p>
-      <div class="analyzer-headline">
-        <h1 id="analyzer-title">How much of your pipeline is backed by evidence?</h1>
-        <a class="analyzer-launch" href="https://cairn-pipeline-analyzer.vercel.app/">Try the Analyzer ↗</a>
-      </div>
-    </section>
+    <div class="analyzer-spread">
+      <section class="analyzer-hero" aria-labelledby="analyzer-title">
+        <div class="analyzer-edition">
+          <p class="analyzer-kicker">Pipeline<br />Analyzer</p>
+          <p class="analyzer-desk-label">GTM Analytics</p>
+        </div>
+        <img class="analyzer-newspaper" src="/pipeline-analyzer/newspaper-edge.webp" width="178" height="305" alt="" />
+        <div class="analyzer-headline">
+          <h1 id="analyzer-title"><span>How much of your</span> <span>pipeline is backed</span> <span>by evidence?</span></h1>
+          <a class="analyzer-launch" href="https://cairn-pipeline-analyzer.vercel.app/">Try the Analyzer <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
 
-    <section class="analyzer-studio shell" aria-label="Pipeline Analyzer sample demo">
-      <div class="analyzer-workstation" id="analyzer-workstation">
-        <img class="analyzer-art" src="/pipeline-analyzer/workstation.webp" width="1011" height="665" alt="" fetchpriority="high" />
-        <div class="analyzer-keypress" aria-hidden="true"></div>
-        <div class="analyzer-screen">
-          <div class="analyzer-toolbar">
-            <h2>Review pipeline</h2>
-            <button type="button" id="analyzer-run" hidden>Analyze sample pipeline</button>
-          </div>
-          <p class="analyzer-status" id="analyzer-status" role="status">Sample pipeline · 12 fictional deals</p>
-          <dl class="analyzer-metrics">
-            <div><dt>Headline pipeline</dt><dd>$2.22M</dd></div>
-            <div><dt>Evidence-supported</dt><dd><span class="analyzer-result" data-value="$715K">$715K</span></dd></div>
-            <div><dt>Assumption gap</dt><dd><span class="analyzer-result" data-value="$1.505M">$1.505M</span></dd></div>
-          </dl>
-          <div class="analyzer-review" id="analyzer-review">
-            <div class="analyzer-review-heading">
-              <h3>Deal review</h3>
-              <div class="analyzer-review-nav" id="analyzer-review-nav" hidden>
-                <button type="button" id="analyzer-prev" aria-label="Previous sample deal">‹</button>
-                <span id="analyzer-review-count" aria-hidden="true">1 / 2</span>
-                <button type="button" id="analyzer-next" aria-label="Next sample deal">›</button>
+      <section class="analyzer-studio" aria-label="Pipeline Analyzer sample demo">
+        <div class="analyzer-workstation" id="analyzer-workstation">
+          <img class="analyzer-art" src="/pipeline-analyzer/workstation.webp" width="1011" height="665" alt="" fetchpriority="high" />
+          <div class="analyzer-keypress" aria-hidden="true"></div>
+          <div class="analyzer-screen">
+            <div class="analyzer-toolbar">
+              <h2>Review pipeline</h2>
+              <button type="button" id="analyzer-run" hidden>Analyze sample pipeline</button>
+            </div>
+            <p class="analyzer-status" id="analyzer-status" role="status">Sample pipeline · 12 fictional deals</p>
+            <dl class="analyzer-metrics">
+              <div><dt>Headline pipeline</dt><dd>$2.22M</dd></div>
+              <div><dt>Evidence-supported</dt><dd><span class="analyzer-result" data-value="$715K">$715K</span></dd></div>
+              <div><dt>Assumption gap</dt><dd><span class="analyzer-result" data-value="$1.505M">$1.505M</span></dd></div>
+            </dl>
+            <div class="analyzer-review" id="analyzer-review">
+              <div class="analyzer-review-heading">
+                <h3>Deal review</h3>
+                <div class="analyzer-review-nav" id="analyzer-review-nav" hidden>
+                  <button type="button" id="analyzer-prev" aria-label="Previous sample deal">‹</button>
+                  <span id="analyzer-review-count" aria-hidden="true">1 / 2</span>
+                  <button type="button" id="analyzer-next" aria-label="Next sample deal">›</button>
+                </div>
+              </div>
+              <div class="analyzer-deal" aria-live="polite" aria-atomic="true">
+                <div><span class="analyzer-column">Deal</span><strong id="analyzer-deal-name">Acme Global Expansion</strong><span class="analyzer-deal-stage" id="analyzer-deal-stage">Negotiation · Commit</span></div>
+                <div><span class="analyzer-column">Amount</span><strong id="analyzer-deal-amount">$240K</strong></div>
+                <div><span class="analyzer-column">Evidence</span><span id="analyzer-deal-evidence">Buyer activity is stale. Economic buyer unconfirmed.</span></div>
+                <div><span class="analyzer-column">Status</span><span class="analyzer-badge" id="analyzer-deal-status">Assumption dependent</span></div>
               </div>
             </div>
-            <div class="analyzer-deal" aria-live="polite" aria-atomic="true">
-              <p><strong id="analyzer-deal-name">Acme Global Expansion</strong><span id="analyzer-deal-stage">Negotiation · Commit</span></p>
-              <p class="analyzer-amount" id="analyzer-deal-amount">$240K</p>
-              <p class="analyzer-evidence" id="analyzer-deal-evidence">Buyer activity is stale. The economic buyer is unconfirmed.</p>
-            </div>
           </div>
-          <p class="analyzer-ready" id="analyzer-ready" hidden>Run the sample to see how much pipeline is backed by evidence and which deals need a closer look.</p>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="analyzer-summary shell" id="product-details" aria-label="How it works and product details">
       <div>
@@ -125,9 +131,18 @@
       <div>
         <h2>Product details</h2>
         <dl class="analyzer-details">
-          <div><dt>Evidence waterfall</dt><dd>See which gaps account for the most pipeline value.</dd></div>
-          <div><dt>Contradiction ledger</dt><dd>Spot where the CRM stage, forecast, or close date conflicts with buyer evidence.</dd></div>
-          <div><dt>Next proof required</dt><dd>Find the first gap to verify on each assumption-dependent deal.</dd></div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 15h5v7H2zm7-6h5v13H9zm7-7h5v20h-5z"/></svg>Evidence waterfall</dt>
+            <dd>See which gaps account for the most pipeline value.</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 8 10-6 10 6-10 6zM2 12l10 6 10-6M2 16l10 6 10-6"/></svg>Contradiction ledger</dt>
+            <dd>Spot where the CRM stage, forecast, or close date conflicts with buyer evidence.</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg>Next proof required</dt>
+            <dd>Find the first gap to verify on each assumption-dependent deal.</dd>
+          </div>
         </dl>
         <a href="https://github.com/patrickarvia/cairn-pipeline-analyzer">View GitHub ↗</a>
       </div>

@@ -2,14 +2,13 @@
   const workstation = document.getElementById('analyzer-workstation');
   const run = document.getElementById('analyzer-run');
   const status = document.getElementById('analyzer-status');
-  const review = document.getElementById('analyzer-review');
   const navigation = document.getElementById('analyzer-review-nav');
-  const ready = document.getElementById('analyzer-ready');
   const metrics = workstation.querySelectorAll('.analyzer-result');
   const dealName = document.getElementById('analyzer-deal-name');
   const dealStage = document.getElementById('analyzer-deal-stage');
   const dealAmount = document.getElementById('analyzer-deal-amount');
   const dealEvidence = document.getElementById('analyzer-deal-evidence');
+  const dealStatus = document.getElementById('analyzer-deal-status');
   const reviewCount = document.getElementById('analyzer-review-count');
 
   const deals = [
@@ -17,14 +16,14 @@
       name: 'Acme Global Expansion',
       stage: 'Negotiation · Commit',
       amount: '$240K',
-      evidence: 'Buyer activity is stale. The economic buyer is unconfirmed.',
+      evidence: 'Buyer activity is stale. Economic buyer unconfirmed.',
       supported: false,
     },
     {
       name: 'Northstar Logistics',
       stage: 'Proposal · Best Case',
       amount: '$185K',
-      evidence: 'Budget and buyer authority are confirmed. A customer meeting is scheduled.',
+      evidence: 'Budget and buyer authority confirmed. Meeting scheduled.',
       supported: true,
     },
   ];
@@ -37,16 +36,15 @@
     dealStage.textContent = deal.stage;
     dealAmount.textContent = deal.amount;
     dealEvidence.textContent = deal.evidence;
-    dealEvidence.dataset.supported = deal.supported;
+    dealStatus.textContent = deal.supported ? 'Evidence supported' : 'Assumption dependent';
+    dealStatus.dataset.supported = deal.supported;
     reviewCount.textContent = `${selected + 1} / ${deals.length}`;
   }
 
   function prepareDemo() {
     workstation.classList.remove('is-complete');
-    review.hidden = true;
-    ready.hidden = false;
+    showDeal(0);
     status.textContent = 'Sample pipeline · 12 fictional deals';
-    metrics.forEach(metric => { metric.textContent = '—'; });
     run.textContent = 'Analyze sample pipeline';
   }
 
@@ -56,9 +54,6 @@
     status.textContent = 'Sample analysis complete · 12 fictional deals';
     metrics.forEach(metric => { metric.textContent = metric.dataset.value; });
     showDeal(0);
-    ready.hidden = true;
-    review.hidden = false;
-    navigation.hidden = false;
     run.textContent = 'Reset sample';
     run.removeAttribute('aria-disabled');
   }
@@ -80,5 +75,6 @@
   document.getElementById('analyzer-prev').addEventListener('click', () => showDeal(selected - 1));
   document.getElementById('analyzer-next').addEventListener('click', () => showDeal(selected + 1));
   prepareDemo();
+  navigation.hidden = false;
   run.hidden = false;
 })();
