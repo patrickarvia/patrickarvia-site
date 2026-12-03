@@ -30,14 +30,14 @@
 }
 
 .analyzer-spread {
-  width: min(100%, 1240px, max(1020px, 124svh));
+  width: min(100%, 1240px, max(790px, calc(128svh - 138px)));
   margin-inline: auto;
   container-type: inline-size;
 }
 
 .analyzer-hero {
   position: relative;
-  padding-block: clamp(14px, 1.8vw, 23px) clamp(12px, 2.7cqw, 31px);
+  padding-block: clamp(9px, 1cqw, 14px) clamp(9px, 1.25cqw, 15px);
 }
 
 .analyzer-edition {
@@ -55,7 +55,7 @@
   text-transform: uppercase;
 }
 
-.analyzer-kicker { font-size: clamp(1rem, 2.15cqw, 1.55rem); letter-spacing: -.035em; }
+.analyzer-kicker { font-size: clamp(.85rem, 1.62cqw, 1.28rem); letter-spacing: -.035em; }
 .analyzer-kicker::after { display: block; content: ""; width: 2.6em; border-bottom: .25em solid var(--press-red); margin-top: .48em; }
 .analyzer-desk-label { font-size: .85rem; }
 
@@ -64,8 +64,10 @@
   bottom: -1px;
   left: 0;
   width: 17.6%;
-  height: 29.75cqw;
-  object-fit: fill;
+  height: min(calc(100% - 52px), 29.75cqw);
+  object-fit: cover;
+  object-position: bottom;
+  mask-image: linear-gradient(to bottom, transparent, black 22%);
   pointer-events: none;
   mix-blend-mode: multiply;
 }
@@ -85,23 +87,20 @@
 }
 
 .analyzer-headline h1 {
-  font-size: clamp(2.15rem, 8.9cqw, 6.9rem);
+  font-size: clamp(2.5rem, 5.65cqw, 4.4rem);
   line-height: .94;
 }
 
 .analyzer-headline h1 span { display: block; white-space: nowrap; }
 
 .analyzer-launch {
-  position: absolute;
-  right: 0;
-  bottom: .07em;
   display: inline-flex;
   gap: .6em;
   align-items: center;
   padding: .45em .72em;
   background: var(--press-red);
   color: white;
-  font-size: clamp(1rem, 2.28cqw, 1.65rem);
+  font-size: clamp(.98rem, 1.75cqw, 1.26rem);
   font-weight: 760;
   line-height: 1.25;
   text-decoration: none;
@@ -126,7 +125,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding: clamp(10px, 2.2cqw, 27px) clamp(12px, 3.1cqw, 38px);
+  padding: clamp(10px, 1.65cqw, 22px) clamp(12px, 2.3cqw, 32px);
   background: #faf9f6 url("/pipeline-analyzer/newsprint.webp") repeat;
   box-shadow: inset 0 0 18px #1111;
   font: 500 .875rem/1.3 system-ui, sans-serif;
@@ -134,7 +133,7 @@
 
 .analyzer-toolbar {
   border-bottom: 1px solid var(--analyzer-rule);
-  padding-bottom: clamp(7px, 1.15cqw, 14px);
+  padding-bottom: clamp(6px, .88cqw, 12px);
 }
 
 .analyzer-toolbar h2 {
@@ -166,6 +165,10 @@
   cursor: pointer;
 }
 
+.analyzer-toolbar-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+.analyzer-screen #analyzer-sound { min-width: 65px; font-size: .75rem; font-weight: 600; }
+.analyzer-screen #analyzer-sound[aria-pressed="false"] { background: #efeee9; }
+
 .analyzer-workstation:not(.is-complete) #analyzer-run::before {
   content: "";
   display: inline-block;
@@ -190,8 +193,10 @@
 .analyzer-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0 0 clamp(12px, 1.85cqw, 24px);
+  margin: 0 0 clamp(5px, 1.1cqw, 17px);
 }
+
+.analyzer-metrics[hidden] { display: none; }
 
 .analyzer-metrics > div { display: flex; flex-direction: column-reverse; padding: 0 8%; }
 .analyzer-metrics > div:first-child { padding-left: 0; }
@@ -212,7 +217,7 @@
   white-space: nowrap;
 }
 
-.analyzer-review { margin-block: clamp(4px, 1.6cqw, 22px) 0; }
+.analyzer-review { margin-block: clamp(3px, 1.15cqw, 15px) 0; }
 
 .analyzer-review-heading { min-height: 30px; padding-bottom: 5px; }
 .analyzer-review h3 { margin: 0; font-size: .88rem; }
@@ -257,9 +262,68 @@
 }
 
 .analyzer-workstation.is-running .analyzer-keypress { animation: analyzer-keypress 480ms ease-in-out; }
-.analyzer-workstation.is-complete .analyzer-result { animation: analyzer-reveal 300ms ease-out; }
+.analyzer-workstation.is-running .analyzer-status { color: #a70000; font-weight: 750; }
+.analyzer-workstation.is-running .analyzer-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--press-red);
+  transform-origin: left;
+  animation: analyzer-scan 700ms ease-out both;
+}
+.analyzer-workstation.is-complete .analyzer-report:not([hidden]) { animation: analyzer-reveal 220ms ease-out; }
+@keyframes analyzer-scan { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes analyzer-keypress { 50% { transform: translate(2px, 4px) rotate(1deg); } }
 @keyframes analyzer-reveal { from { opacity: .35; } to { opacity: 1; } }
+
+.analyzer-report-controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: clamp(10px, 1.45cqw, 18px);
+}
+
+.analyzer-report-controls button { font-size: .78rem; }
+.analyzer-report-controls button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.analyzer-report h3 { margin: 0; font-size: clamp(.92rem, 1.45cqw, 1.13rem); }
+.analyzer-report-heading { display: flex; justify-content: space-between; column-gap: 12px; align-items: baseline; }
+.analyzer-report-heading > span { color: #264635; font-weight: 800; white-space: nowrap; }
+
+.analyzer-split {
+  height: clamp(18px, 3cqw, 35px);
+  margin: 8px 0 10px;
+  border: 1px solid #a18a85;
+  background: linear-gradient(to right, #264635 0 32.2%, #efd3cf 32.2%);
+}
+
+.analyzer-breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.analyzer-breakdown > div { border-top: 1px solid var(--analyzer-rule); padding-top: 6px; }
+.analyzer-breakdown dt { font-size: clamp(.72rem, 1.2cqw, .88rem); font-weight: 750; }
+.analyzer-breakdown dd { margin: 1px 0 0; font: 900 clamp(1.18rem, 3.4cqw, 2.6rem)/1.04 var(--display); }
+.analyzer-breakdown > div:last-child dd { color: #97190f; }
+
+.analyzer-proof h3 span { font-weight: 500; }
+.analyzer-proof p { margin: 6px 0 0; }
+.analyzer-proof p:last-child { padding: 7px 9px; background: #e1e9df; color: #264635; }
+
+@media (min-width: 1001px) {
+  .analyzer-launch { position: absolute; right: 0; bottom: .03em; }
+
+  @container (max-width: 900px) {
+    .analyzer-screen { padding-block: 10px; font-size: .8125rem; }
+    .analyzer-status { margin-block: 5px 6px; }
+    .analyzer-metrics { margin-bottom: 5px; }
+    .analyzer-review { margin-top: 3px; }
+    .analyzer-column { margin-bottom: 4px; }
+  }
+}
 
 .analyzer-summary {
   display: grid;
@@ -289,19 +353,22 @@
 .analyzer-summary a { font-size: .9rem; }
 
 @media (max-width: 1000px) {
+  .analyzer-spread { width: 100%; }
+  .analyzer-hero { padding-block: clamp(14px, 1.8vw, 23px) clamp(12px, 2.7cqw, 31px); }
   .analyzer-workstation { display: flex; flex-direction: column-reverse; padding: 12px 12px 0; }
   .analyzer-studio { padding-inline: 3.7%; }
-  .analyzer-screen { position: static; min-height: 260px; padding: clamp(12px, 3cqw, 26px); border: 7px solid #1c1b1a; }
+  .analyzer-screen { position: relative; inset: auto; min-height: 260px; padding: clamp(12px, 3cqw, 26px); border: 7px solid #1c1b1a; }
   .analyzer-art { height: clamp(72px, 15vw, 125px); object-fit: cover; object-position: center bottom; }
   .analyzer-keypress, .analyzer-newspaper { display: none; }
-  .analyzer-headline { margin-left: 3.7%; }
-  .analyzer-headline h1 { font-size: clamp(2.5rem, 8.9cqw, 6rem); }
+  .analyzer-headline { display: flex; align-items: end; flex-wrap: wrap; gap: 8px 16px; margin-left: 3.7%; }
+  .analyzer-headline h1 { font-size: clamp(2.5rem, 6.7cqw, 5.5rem); }
 }
 
 @media (max-width: 620px) {
   .analyzer-edition { padding-inline: 0; }
   .analyzer-hero { margin-inline: 16px; }
-  .analyzer-headline { margin: 12px 0 0; }
+  .analyzer-headline { display: block; margin: 12px 0 0; }
+  .analyzer-kicker { font-size: 1rem; }
   .analyzer-headline h1 { font-size: clamp(2.35rem, 10cqw, 3.8rem); }
   .analyzer-headline h1 span { display: inline; white-space: normal; }
   .analyzer-launch { position: static; margin-top: 14px; min-height: 44px; }
@@ -318,7 +385,8 @@
 @media (prefers-reduced-motion: reduce) {
   .analyzer-metrics { transition: none; }
   .analyzer-workstation.is-running .analyzer-keypress,
-  .analyzer-workstation.is-complete .analyzer-result { animation: none; }
+  .analyzer-workstation.is-running .analyzer-screen::after,
+  .analyzer-workstation.is-complete .analyzer-report:not([hidden]) { animation: none; }
 }
 
 @font-face {

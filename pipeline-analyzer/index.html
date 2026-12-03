@@ -70,7 +70,7 @@
         </div>
         <img class="analyzer-newspaper" src="/pipeline-analyzer/newspaper-edge.webp" width="178" height="305" alt="" />
         <div class="analyzer-headline">
-          <h1 id="analyzer-title"><span>How much of your</span> <span>pipeline is backed</span> <span>by evidence?</span></h1>
+          <h1 id="analyzer-title"><span>How much of your pipeline</span> <span>is backed by evidence?</span></h1>
           <a class="analyzer-launch" href="https://cairn-pipeline-analyzer.vercel.app/">Try the Analyzer <span aria-hidden="true">→</span></a>
         </div>
       </section>
@@ -81,15 +81,39 @@
           <div class="analyzer-keypress" aria-hidden="true"></div>
           <div class="analyzer-screen">
             <div class="analyzer-toolbar">
-              <h2>Review pipeline</h2>
-              <button type="button" id="analyzer-run" hidden>Analyze sample pipeline</button>
+              <h2 id="analyzer-screen-title">Review pipeline</h2>
+              <div class="analyzer-toolbar-actions">
+                <button type="button" id="analyzer-run" hidden>Analyze sample pipeline</button>
+                <button type="button" id="analyzer-sound" aria-label="Demo sound" aria-pressed="true" hidden>Sound on</button>
+              </div>
             </div>
             <p class="analyzer-status" id="analyzer-status" role="status">Sample pipeline · 12 fictional deals</p>
-            <dl class="analyzer-metrics">
+            <dl class="analyzer-metrics" id="analyzer-metrics">
               <div><dt>Headline pipeline</dt><dd>$2.22M</dd></div>
-              <div><dt>Evidence-supported</dt><dd><span class="analyzer-result" data-value="$715K">$715K</span></dd></div>
-              <div><dt>Assumption gap</dt><dd><span class="analyzer-result" data-value="$1.505M">$1.505M</span></dd></div>
+              <div><dt>Evidence-supported</dt><dd>$715K</dd></div>
+              <div><dt>Assumption gap</dt><dd>$1.505M</dd></div>
             </dl>
+            <div class="analyzer-report-controls" id="analyzer-report-controls" role="group" aria-label="Sample analysis views" hidden>
+              <button type="button" aria-controls="analyzer-waterfall" aria-pressed="true">Evidence waterfall</button>
+              <button type="button" aria-controls="analyzer-review" aria-pressed="false">Deal review</button>
+              <button type="button" aria-controls="analyzer-proof" aria-pressed="false">Next proof</button>
+            </div>
+            <section class="analyzer-report" id="analyzer-waterfall" aria-labelledby="analyzer-waterfall-title" hidden>
+              <div class="analyzer-report-heading">
+                <h3 id="analyzer-waterfall-title">Pipeline after evidence review</h3>
+                <span>32% supported</span>
+              </div>
+              <div class="analyzer-split" aria-hidden="true"></div>
+              <dl class="analyzer-breakdown">
+                <div><dt>Evidence-supported · 4 deals</dt><dd>$715K</dd></div>
+                <div><dt>Assumption gap · 8 deals</dt><dd>$1.505M</dd></div>
+              </dl>
+            </section>
+            <section class="analyzer-report analyzer-proof" id="analyzer-proof" aria-labelledby="analyzer-proof-title" hidden>
+              <h3 id="analyzer-proof-title">Acme Global Expansion <span>· $240K</span></h3>
+              <p><strong>Gap:</strong> The deal is in Commit, but the last buyer activity is stale.</p>
+              <p><strong>Next proof:</strong> Confirm a recent buyer action that moved the deal forward.</p>
+            </section>
             <div class="analyzer-review" id="analyzer-review">
               <div class="analyzer-review-heading">
                 <h3>Deal review</h3>
@@ -107,6 +131,7 @@
               </div>
             </div>
           </div>
+          <audio id="analyzer-click" src="/pipeline-analyzer/click.wav" preload="none" hidden></audio>
         </div>
       </section>
     </div>
