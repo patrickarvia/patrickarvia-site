@@ -217,6 +217,10 @@
 .paw-story p { margin: 0; max-width: 42ch; font-weight: 600; line-height: 1.45; }
 .paw-story > img { width: 100%; border: 7px solid #f2e1bc; transform: rotate(2deg); box-shadow: 3px 7px 12px #64220255; }
 
+@media (min-width: 681px) {
+  .paw-spread { width: min(100%, 1100px, max(720px, 103svh)); }
+}
+
 @media (max-width: 680px) {
   .paw-back { position: relative; inset: auto; display: inline-flex; min-height: 44px; align-items: center; margin-left: .75rem; }
   .paw-intro { grid-template-columns: 1fr; gap: 0; padding-inline: 5%; }
