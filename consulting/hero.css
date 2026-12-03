@@ -9,7 +9,7 @@
 
 .consulting-hero {
   color: var(--cairn-ivory);
-  background: var(--cairn-midnight) url("/consulting/midnight.webp") center 43% / cover no-repeat;
+  background: var(--cairn-midnight) url("/consulting/midnight-crosswalk.webp") center 65% / cover no-repeat;
 }
 
 .consulting-shell {
@@ -173,7 +173,7 @@ a.consulting-card:hover .consulting-card-copy {
 
 @media (max-width: 600px) {
   .consulting-shell, .consulting-details { width: calc(100% - 32px); }
-  .consulting-hero { background-position: 60% center; }
+  .consulting-hero { background-position: center bottom; }
   .consulting-cards { padding-block: 17px 30px; }
   .consulting-card { row-gap: 20px; }
 }
