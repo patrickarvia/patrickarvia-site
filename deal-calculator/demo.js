@@ -41,6 +41,7 @@
   const state = { ...sample };
 
   const groupsEl = document.getElementById("groups");
+  const clickAudio = document.getElementById("deal-click");
   const scoreEl = document.getElementById("score");
   const statusEl = document.getElementById("status");
   const barEl = document.getElementById("bar");
@@ -154,6 +155,9 @@
   groupsEl.addEventListener("click", event => {
     const button = event.target.closest(".choice");
     if (!button) return;
+
+    clickAudio.currentTime = 0;
+    clickAudio.play().catch(() => {});
 
     const id = button.dataset.id;
     state[id] = Number(button.dataset.value);
