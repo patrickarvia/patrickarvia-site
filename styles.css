@@ -356,10 +356,24 @@ nav a:hover {
 }
 
 .elsewhere-links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 20px 0;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
   font-size: 1.05rem;
+}
+
+.elsewhere-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+
+.elsewhere-cairn g {
+  stroke-width: 5;
 }
 
 .elsewhere-links a:nth-child(odd) {
