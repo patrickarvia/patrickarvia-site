@@ -991,7 +991,7 @@ a:focus-visible{outline:3px solid #3564e4;outline-offset:4px}
 .portfolio-home .elements-feature-copy{padding:clamp(28px,4vw,60px)}
 .portfolio-home .elements-feature-copy h2{font-size:clamp(2.5rem,4vw,3.7rem)}
 .portfolio-home .split-section,.portfolio-home .elsewhere{gap:55px}
-.portfolio-home .writing-item{min-height:88px}
+.portfolio-home .writing-item{min-height:88px;grid-template-columns:minmax(0,1fr)}
 .portfolio-home .about-copy{font-size:1.2rem;color:#35445a}
 .portfolio-home .about-portrait img{border-radius:14px;box-shadow:none}
 .portfolio-home .contact h2{margin-bottom:25px}
