@@ -210,15 +210,29 @@
 
       <a class="elements-feature proemora-feature" href="https://proemora-integrated-review-pawstop.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Explore Proemora, a working prototype for preparing for important conversations (opens in a new tab)">
         <div class="elements-preview proemora-preview" aria-hidden="true">
-          <div class="proemora-preview-glow"></div>
-          <div class="proemora-preview-window">
-            <div class="proemora-preview-top"><span class="proemora-mark">◒</span><span>Proemora</span><i></i><small>PRIVATE WORKSPACE</small></div>
-            <div class="proemora-preview-title">Before the<br><em>conversation.</em></div>
-            <div class="proemora-preview-line"></div>
-            <div class="proemora-preview-actions"><span>CONVERSATIONS</span><span>DOCUMENTS</span><span>MEMORY</span></div>
-          </div>
-          <div class="proemora-preview-orbit orbit-one"></div>
-          <div class="proemora-preview-orbit orbit-two"></div>
+          <svg class="proemora-symbol" viewBox="76 75 470 515" preserveAspectRatio="xMidYMid meet" focusable="false">
+            <defs>
+              <linearGradient id="proemora-card-facet" x1=".1" y1="0" x2=".9" y2="1">
+                <stop offset="0" stop-color="#f3f2f0"/>
+                <stop offset=".63" stop-color="#a6a6aa"/>
+                <stop offset="1" stop-color="#49494d"/>
+              </linearGradient>
+              <linearGradient id="proemora-card-shadow" x1=".1" y1="0" x2=".9" y2="1">
+                <stop offset="0" stop-color="#66676c"/>
+                <stop offset="1" stop-color="#18181b"/>
+              </linearGradient>
+            </defs>
+            <circle cx="310" cy="334" r="239" stroke="#45454a" stroke-width=".8" stroke-dasharray="2 9" opacity=".67"/>
+            <circle cx="310" cy="334" r="195" stroke="#2d2d32" stroke-width=".9"/>
+            <path d="M137 487V188H253L393 337L253 487H137Z" fill="url(#proemora-card-facet)"/>
+            <path d="M244 190H338L476 337L338 484H244L376 337L244 190Z" fill="url(#proemora-card-shadow)"/>
+            <path d="M188 244L277 337L188 430" fill="none" stroke="#0c0c0f" stroke-width="8" stroke-linecap="square"/>
+            <path d="M392 220L494 337L392 454" fill="none" stroke="#68686d" stroke-width="1.2" opacity=".65"/>
+            <path d="M124 500H482" stroke="#47474c" stroke-width=".75"/>
+            <path d="M124 175H482" stroke="#47474c" stroke-width=".75"/>
+            <circle cx="137" cy="500" r="3" fill="#b6b6b9"/>
+            <circle cx="475" cy="500" r="3" fill="#b6b6b9"/>
+          </svg>
         </div>
         <div class="elements-feature-copy">
           <span class="experiments-meta">Conversation preparation / Working prototype</span>
