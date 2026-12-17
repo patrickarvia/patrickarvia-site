@@ -8,8 +8,28 @@
 }
 
 .consulting-hero {
-  color: var(--cairn-ivory);
-  background: var(--cairn-midnight) url("/consulting/midnight-crosswalk.webp") center 65% / cover no-repeat;
+  color: var(--ink, #151816);
+  background: var(--paper);
+  padding-bottom: clamp(28px, 4vw, 56px);
+  border-bottom: 1px solid var(--line);
+}
+
+.consulting-hero figure {
+  max-width: 1100px;
+}
+
+.consulting-hero .consulting-shell > p {
+  margin: 22px 0 10px;
+}
+
+.consulting-hero .card-links {
+  gap: 4px 22px;
+}
+
+.consulting-hero .card-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .consulting-shell {
@@ -33,7 +53,7 @@
 }
 
 .consulting-masthead a:hover { text-decoration: underline; }
-.consulting-hero :focus-visible { outline: 2px solid var(--cairn-ivory); outline-offset: 4px; }
+.consulting-hero :focus-visible { outline: 2px solid #327875; outline-offset: 4px; }
 .consulting-contact a:focus-visible { outline-color: var(--cairn-midnight); }
 
 .consulting-cards {
@@ -173,7 +193,6 @@ a.consulting-card:hover .consulting-card-copy {
 
 @media (max-width: 600px) {
   .consulting-shell, .consulting-details { width: calc(100% - 32px); }
-  .consulting-hero { background-position: center bottom; }
   .consulting-cards { padding-block: 17px 30px; }
   .consulting-card { row-gap: 20px; }
 }
