@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #161310; }
+main { max-width: 90rem; margin: auto; padding: clamp(1rem, 4vw, 4rem); }
+a { color: inherit; text-underline-offset: .22em; }
+.back { display: inline-block; margin-bottom: 2rem; }
+.name { font-weight: bold; }
+h1 { font-size: clamp(3rem, 9vw, 9rem); line-height: .88; letter-spacing: -.07em; margin: .3em 0; }
+summary { cursor: pointer; font-weight: bold; }
+.elements { background: #163dcc; color: #fff9ee; font: 1.2rem Georgia, serif; }
+.spread { display: grid; grid-template-columns: 1fr 1fr; background: #fff2da; color: #161310; box-shadow: 0 1rem 2rem #102570; }
+.spread > * { padding: clamp(1.5rem, 5vw, 5rem); }
+.spread p { max-width: 30ch; }
+.fold { background: #d82f18; color: #fff9ee; min-height: 16rem; clip-path: polygon(11% 0, 100% 0, 100% 100%, 0 100%); }
+.fold[open] { background: #f8e6c8; color: #161310; clip-path: none; }
+canvas { display: block; width: 100%; height: auto; }
+.proemora { background: #f5f66a; font: 1.15rem system-ui, sans-serif; }
+.proemora h1 { font-weight: 950; }
+.proemora blockquote { font-size: clamp(1.6rem, 4vw, 3.5rem); font-style: italic; font-weight: bold; margin: 1rem 0 2rem; }
+.waveform { height: 7rem; background: #161310; clip-path: polygon(0 50%, 5% 42%, 8% 75%, 12% 10%, 15% 93%, 19% 0, 22% 88%, 26% 21%, 29% 76%, 33% 36%, 37% 62%, 41% 42%, 45% 55%, 52% 48%, 100% 48%, 100% 52%, 52% 52%, 45% 60%, 41% 48%, 37% 68%, 33% 42%, 29% 82%, 26% 28%, 22% 94%, 19% 8%, 15% 100%, 12% 19%, 8% 82%, 5% 47%); }
+.proemora summary { width: fit-content; background: #ff6322; padding: .85rem 1.25rem; }
+dt { font-weight: bold; margin-top: 1rem; }
+dd { margin: .3rem 0; }
+@media (max-width: 680px) { .spread { grid-template-columns: 1fr; } }
+.fold:not([open]) {
+  background:
+    linear-gradient(134deg, transparent 42%, #ff5736 42% 56%, #ad2114 56% 58%, transparent 58%),
+    radial-gradient(ellipse at 58% 78%, #f8e6c8 0 32%, #163dcc 32.5% 47%, #f8e6c8 47.5% 62%, #163dcc 62.5%);
+}
+.fold:not([open]) summary {
+  width: fit-content;
+  padding: .75rem 1rem;
+  background: #161310;
+}
+
+.brief[open] dl {
+  margin: 1.5rem 0;
+  max-width: 40rem;
+  padding: 0 0 1rem;
+}
+.brief dd {
+  padding-bottom: .75rem;
+  border-bottom: 1px solid #16131066;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fold[open] .construction, .brief[open] dl {
+    animation: reveal .28s ease-out both;
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(.45rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
