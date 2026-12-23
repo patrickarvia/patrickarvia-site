@@ -10,16 +10,15 @@
 .proemora { background: #f5f56b; }
 .proemora main { max-width: 116rem; padding: clamp(.75rem, 2vw, 2rem); }
 .proemora .back { margin: 0 0 .75rem; font: 600 .95rem system-ui, sans-serif; }
-.message-poster { position: relative; }
+.message-poster { position: relative; container-type: inline-size; }
 .message-art { display: block; width: 100%; height: auto; border-radius: clamp(.35rem, 1.2vw, 1rem); }
 .poster-control { position: absolute; display: block; min-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; background: transparent; appearance: none; cursor: pointer; }
-.poster-control:hover, .poster-control[aria-pressed="true"] { background: #16131022; }
+.poster-control[hidden] { display: none; }
 .poster-control:focus-visible { outline: 3px solid #161310; outline-offset: 3px; }
-.play-message { left: .5%; top: 40.5%; width: 12.5%; height: 23%; border-radius: 50%; }
-.proemora summary.poster-control { left: .5%; top: 82.4%; width: 45%; height: 13%; padding: 0; background: transparent; list-style: none; }
-.proemora summary.poster-control:hover { background: #16131022; }
+.play-message { left: .5%; top: 22.8cqw; width: 12.5%; height: 13cqw; border-radius: 50%; }
+.proemora summary.poster-control { left: .5%; top: 46.4cqw; width: 45%; height: 7.3cqw; padding: 0; background: transparent; list-style: none; }
 .poster-control::-webkit-details-marker { display: none; }
-.prototype-link { right: .8%; top: 87%; width: 16%; height: 10%; }
+.prototype-link { right: .8%; top: 49cqw; width: 16%; height: 5.6cqw; }
 .proemora .brief-content { max-width: 46rem; margin: 1rem auto 0; padding: clamp(1rem, 4vw, 2.5rem); background: #fffbcc; }
 .brief-content h2 { margin-top: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
