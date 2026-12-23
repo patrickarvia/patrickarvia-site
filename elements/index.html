@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Elements | Patrick Arvia</title>
+<meta name="description" content="Unfold Euclid’s first proposition and discover how two circles construct an equilateral triangle.">
+<link rel="stylesheet" href="../assets/experiment-pages.css">
+</head>
+<body class="elements">
+<main>
+  <a class="back" href="/#experiments">Selected experiments</a>
+  <div class="spread">
+    <header>
+      <p class="name">The Elements</p>
+      <h1>Unfold a proof.</h1>
+      <p>Start with a line. Discover how two circles give an equilateral triangle its third point.</p>
+      <a href="https://elements.patrickarvia.com/">Explore the Atlas</a>
+    </header>
+    <details class="fold">
+      <summary>Lift the corner</summary>
+      <div class="construction">
+        <canvas id="construction" width="440" height="310" role="img" aria-label="Two equal circles centered at A and B intersect. The top intersection C forms an equilateral triangle with A and B."></canvas>
+        <p>AC equals AB because both are radii of the circle centered at A. BC equals AB for the same reason at B. All three sides are equal.</p>
+      </div>
+    </details>
+  </div>
+</main>
+<script>
+const diagram = document.querySelector('#construction').getContext('2d');
+const radius = 105;
+const centerY = 155;
+const left = 167.5;
+const right = left + radius;
+const apex = centerY - Math.sqrt(3) * radius / 2;
+diagram.lineWidth = 3;
+for (const [center, color] of [[left, '#163dcc'], [right, '#d82f18']]) {
+  diagram.strokeStyle = color;
+  diagram.beginPath();
+  diagram.arc(center, centerY, radius, 0, Math.PI * 2);
+  diagram.stroke();
+}
+diagram.strokeStyle = '#141313';
+diagram.beginPath();
+diagram.moveTo(left, centerY);
+diagram.lineTo(right, centerY);
+diagram.lineTo((left + right) / 2, apex);
+diagram.closePath();
+diagram.stroke();
+diagram.font = 'italic 20px Georgia';
+diagram.fillText('A', left - 20, centerY + 22);
+diagram.fillText('B', right + 6, centerY + 22);
+diagram.fillText('C', (left + right) / 2 - 6, apex - 10);
+</script>
+</body>
+</html>
